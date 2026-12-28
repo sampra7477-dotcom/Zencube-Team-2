@@ -1,0 +1,24 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  scaffold-check:
+    name: Validate repository structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify required project folders and documents
+        run: |
+          test -d frontend
+          test -d backend
+          test -d docs
+          test -f README.md
+          test -f CONTRIBUTING.md
+          test -f .github/PULL_REQUEST_TEMPLATE.md
